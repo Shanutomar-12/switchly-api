@@ -1,25 +1,43 @@
+
 package live.switchly.api.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.util.UUID;
 
+@Entity
+@Table(name = "flag")
 public class Flag {
 
-    private final UUID id;
-    private final UUID organizationId;
-    private final UUID projectId;
-    private final String key;
-    private final String name;
-    private final String description;
-    private boolean enabled;
+    @Id
+    @Column(name = "id")
+    private UUID id;
 
-    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name, String description, boolean enabled) {
+    @Column(name = "organization_id")
+    private UUID organizationId;
+
+    @Column(name = "project_id")
+    private UUID projectId;
+
+    @Column(name = "key")
+    private String key;
+
+    @Column(name = "name")
+    private String name;
+
+    protected Flag() {
+        // for JPA
+    }
+
+    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name) {
         this.id = id;
         this.organizationId = organizationId;
         this.projectId = projectId;
         this.key = key;
         this.name = name;
-        this.description = description;
-        this.enabled = enabled;
     }
 
     public UUID getId() { return id; }
@@ -27,8 +45,4 @@ public class Flag {
     public UUID getProjectId() { return projectId; }
     public String getKey() { return key; }
     public String getName() { return name; }
-    public String getDescription() { return description; }
-    public boolean isEnabled() { return enabled; }
-
-    public void setEnabled(boolean enabled) { this.enabled = enabled; }
 }
